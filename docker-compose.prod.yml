@@ -105,7 +105,7 @@ x-db-admin-environment: &db-admin-environment
 
 services:
   db:
-    image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     restart: unless-stopped
     logging: *logging
     # The entrypoint prepares the data directory as root, then runs
@@ -150,7 +150,7 @@ services:
   # roles and schemas (and their passwords), before any migration
   # (deploy/postgres/roles.sql).
   db-roles:
-    image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     logging: *logging
     <<: *hardening
     environment:
@@ -186,7 +186,7 @@ services:
   # db-grants: Nest's access to the Payload tables it uses, once Payload's
   # migrations have created them (deploy/postgres/nest-access.sql).
   db-grants:
-    image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     logging: *logging
     <<: *hardening
     environment: *db-admin-environment
